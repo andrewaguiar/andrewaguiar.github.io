@@ -82,6 +82,7 @@ As an intern I have worked with Delphi and FirebirdDB.
 
 ## Main skills
 
+  - **AI Engineering**: Agentic coding (Claude Code), AI Agents & Harnesses (tool use, sub-agents, hooks, evals, guardrails), MCP (Model Context Protocol), RAG (embeddings, vector search, retrieval pipelines), LLM APIs (tool calling, structured output, prompt caching), Prompt & Context Engineering.
   - **Programming Language**: Ruby, Java, Elixir, Javascript.
   - **Web Frameworks**: Ruby on Rails, Phoenix, Spring MVC, VRaptor, ReactJs.
   - **Tests Frameworks**: RSpec, ExUnit, JUnit.
