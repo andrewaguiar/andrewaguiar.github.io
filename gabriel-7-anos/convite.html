@@ -91,6 +91,8 @@
         cursor: pointer;
       }
       .button:hover { background: #b0f2f7; }
+      .button.confirm { margin-bottom: 10px; background: var(--amber); border-color: var(--amber); }
+      .button.confirm:hover { background: #ffcb87; }
       .button.play { margin-top: 10px; color: var(--cream); background: transparent; border-color: var(--line); }
       .button.play:hover { border-color: var(--glow); }
       .button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
@@ -124,6 +126,7 @@
         .where strong { font-size: 1.1rem; }
         .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .button { padding: 12px 6px; font-size: 1rem; }
+        .button.confirm { grid-column: 1 / -1; margin-bottom: 0; }
         .button.play { margin-top: 0; }
       }
       @media (prefers-reduced-motion: reduce) { .flames i { animation: none; } }
@@ -154,6 +157,7 @@
         </p>
 
         <div class="actions">
+          <a class="button confirm" target="_blank" rel="noopener" href="https://utilitusk-c9ea65ac9c97.herokuapp.com/birthday-party/91e0d9f2-a11e-4041-a003-65e7446cc4fe">Favor confirmar presença</a>
           <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+Vicente+de+Azevedo+442%2C+Ch%C3%A1cara+Inglesa%2C+S%C3%A3o+Paulo">Ver mapa</a>
           <a class="button play" href="jogo.html">Jogar</a>
         </div>
