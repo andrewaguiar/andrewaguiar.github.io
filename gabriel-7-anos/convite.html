@@ -108,6 +108,24 @@
         .photo { width: auto; height: min(88vh, 1000px); max-width: 48vw; object-fit: cover; border-radius: 6px; }
         .panel { margin: 0 0 0 -36px; padding: 40px 34px; }
       }
+      /* celular: tudo compacto para caber em uma tela */
+      @media (max-width: 899px) {
+        body { font-size: 1rem; line-height: 1.35; }
+        .invite { max-width: 430px; }
+        .photo { height: 46vh; height: 46svh; min-height: 270px; object-fit: cover; object-position: 50% 35%; }
+        .panel { margin: -36px 12px 12px; padding: 18px 16px 16px; }
+        .panel h2 { font-size: 1.05rem; }
+        h1 { margin-top: 2px; font-size: clamp(1.5rem, 7.4vw, 1.9rem); }
+        .flames { gap: 11px; margin: 14px 0; }
+        .flames i { width: 11px; height: 11px; }
+        .when { padding: 10px 0; }
+        .number { font-size: 2.2rem; }
+        .where { margin: 12px 0; }
+        .where strong { font-size: 1.1rem; }
+        .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .button { padding: 12px 6px; font-size: 1rem; }
+        .button.music { margin-top: 0; }
+      }
       @media (prefers-reduced-motion: reduce) { .flames i { animation: none; } }
     </style>
   </head>
@@ -135,8 +153,10 @@
           Chácara Inglesa, São Paulo
         </p>
 
-        <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+Vicente+de+Azevedo+442%2C+Ch%C3%A1cara+Inglesa%2C+S%C3%A3o+Paulo">Ver mapa</a>
-        <button class="button music" type="button">Tocar música</button>
+        <div class="actions">
+          <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+Vicente+de+Azevedo+442%2C+Ch%C3%A1cara+Inglesa%2C+S%C3%A3o+Paulo">Ver mapa</a>
+          <button class="button music" type="button">Tocar música</button>
+        </div>
       </section>
     </main>
 
