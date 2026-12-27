@@ -23,11 +23,13 @@
   #pause { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 6px 14px; font: 1rem 'Pixelify Sans', monospace; color: #fff3dc; background: #2a1b3db0; border: 2px solid #fff3dcb0; border-radius: 8px; }
   #app [hidden] { display: none; }
   .pad { display: none; position: absolute; bottom: 20px; touch-action: none; }
-  #dpad { left: 28px; width: 138px; height: 138px; }
-  #dpad i { position: absolute; width: 46px; height: 46px; display: grid; place-items: center; font-style: normal; font-size: 1.1rem; background: #2a1b3d99; border: 2px solid #fff3dcb0; border-radius: 8px; }
-  #dpad .on { background: #ffd45ecc; color: #2a1b3d; }
-  #dpad [data-d=up] { left: 46px; top: 0; } #dpad [data-d=down] { left: 46px; bottom: 0; }
-  #dpad [data-d=left] { left: 0; top: 46px; } #dpad [data-d=right] { right: 0; top: 46px; }
+  /* círculo dividido em X, uma fatia para cada direção */
+  #dpad { left: 28px; width: 198px; height: 198px; overflow: hidden; background: #2a1b3d99; border: 5px solid #fff3dc; border-radius: 50%; }
+  #dpad::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(45deg, #0000 calc(50% - 2.5px), #fff3dc calc(50% - 2px) calc(50% + 2px), #0000 calc(50% + 2.5px)), linear-gradient(-45deg, #0000 calc(50% - 2.5px), #fff3dc calc(50% - 2px) calc(50% + 2px), #0000 calc(50% + 2.5px)); }
+  #dpad i { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 50%); }
+  #dpad i::before { content: ''; box-sizing: border-box; position: absolute; left: calc(50% - 12px); top: 32px; width: 24px; height: 24px; border: solid #fff3dc; border-width: 6px 0 0 6px; border-radius: 3px; transform: rotate(45deg); }
+  #dpad .on { background: #ffd45ecc; } #dpad .on::before { border-color: #2a1b3d; }
+  #dpad [data-d=right] { transform: rotate(90deg); } #dpad [data-d=down] { transform: rotate(180deg); } #dpad [data-d=left] { transform: rotate(-90deg); }
   #blow { right: 32px; bottom: 36px; width: 98px; height: 98px; place-items: center; font-size: 1.2rem; background: #ff5f8fb8; border: 3px solid #fff3dc; border-radius: 50%; }
   #blow.on { background: #ffd45e; color: #2a1b3d; }
   @media (pointer: coarse) { #dpad { display: block; } #blow { display: grid; } }
@@ -36,7 +38,7 @@
 <body>
 <div id="app">
   <canvas id="game"></canvas>
-  <div id="dpad" class="pad"><i data-d="up">▲</i><i data-d="left">◀</i><i data-d="right">▶</i><i data-d="down">▼</i></div>
+  <div id="dpad" class="pad"><i data-d="up"></i><i data-d="left"></i><i data-d="right"></i><i data-d="down"></i></div>
   <div id="blow" class="pad">Soprar</div>
   <button id="pause" type="button" hidden>Menu</button>
   <div id="panel">
