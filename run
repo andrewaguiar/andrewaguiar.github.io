@@ -1,1 +1,25 @@
-bundle exec jekyll server --verbose
+#!/bin/bash
+# Runs the site at http://localhost:4000
+#
+#   ./run          only this computer
+#   ./run --lan    also reachable from phones on the same Wi-Fi
+#   PORT=5000 ./run
+
+set -e
+cd "$(dirname "$0")"
+
+port="${PORT:-4000}"
+host=localhost
+
+if [ "$1" = "--lan" ]; then
+  host=0.0.0.0
+  ip=$(ip route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([^ ]*\).*/\1/p')
+  echo "Phone:   http://${ip:-<your-ip>}:$port/gabriel-7-anos/convite.html"
+fi
+
+bundle check >/dev/null || bundle install
+
+echo "Site:    http://localhost:$port/"
+echo "Convite: http://localhost:$port/gabriel-7-anos/convite.html"
+
+exec bundle exec jekyll server --host "$host" --port "$port"

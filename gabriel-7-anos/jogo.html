@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel e as 7 Velas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1b3d; color: #fff3dc; font-family: 'Pixelify Sans', monospace; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #stage { position: relative; display: flex; justify-content: center; }
+  canvas { display: block; image-rendering: pixelated; }
+  #screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: #2a1b3dcc; }
+  #screen[hidden] { display: none; }
+  h1 { margin: 0; font-size: clamp(1.9rem, 8vw, 3.4rem); line-height: 1; color: #ffd45e; }
+  p { margin: 0; max-width: 32ch; font-size: 1.1rem; line-height: 1.35; }
+  #go { padding: 12px 30px; font: 700 1.3rem 'Pixelify Sans', monospace; color: #2a1b3d; background: #ffd45e; border: 0; box-shadow: 0 5px 0 #c97b35; cursor: pointer; }
+  #go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c97b35; }
+  a { color: #ffb3a1; font-size: 1.05rem; }
+  #pads { display: none; position: fixed; left: 0; right: 0; bottom: 0; justify-content: space-between; padding: 0 18px max(22px, env(safe-area-inset-bottom)); pointer-events: none; }
+  #pads > div { display: flex; height: 84px; pointer-events: auto; touch-action: none; background: #fff3dc26; border: 3px solid #fff3dc80; border-radius: 14px; }
+  #pads span { width: 74px; display: grid; place-items: center; font-size: 1.8rem; }
+  #jump span { width: 110px; font-size: 1.3rem; }
+  @media (pointer: coarse) { #pads { display: flex; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+  <div id="screen">
+    <h1 id="title">Gabriel e as 7 Velas</h1>
+    <p id="text">O bolo está pronto, mas as velas sumiram! Encontre as 7 e leve até o bolo. Pule duas vezes para ir mais alto.</p>
+    <button id="go" type="button">Jogar</button>
+    <a href="convite.html">Voltar ao convite</a>
+  </div>
+</div>
+<div id="pads">
+  <div id="move"><span>◀</span><span>▶</span></div>
+  <div id="jump"><span>Pular</span></div>
+</div>
+<script src="jogo.js"></script>
+</body>
+</html>

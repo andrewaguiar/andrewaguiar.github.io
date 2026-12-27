@@ -91,8 +91,8 @@
         cursor: pointer;
       }
       .button:hover { background: #b0f2f7; }
-      .button.music { margin-top: 10px; color: var(--cream); background: transparent; border-color: var(--line); }
-      .button.music:hover { border-color: var(--glow); }
+      .button.play { margin-top: 10px; color: var(--cream); background: transparent; border-color: var(--line); }
+      .button.play:hover { border-color: var(--glow); }
       .button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 
       @media (min-width: 900px) {
@@ -124,7 +124,7 @@
         .where strong { font-size: 1.1rem; }
         .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .button { padding: 12px 6px; font-size: 1rem; }
-        .button.music { margin-top: 0; }
+        .button.play { margin-top: 0; }
       }
       @media (prefers-reduced-motion: reduce) { .flames i { animation: none; } }
     </style>
@@ -155,52 +155,10 @@
 
         <div class="actions">
           <a class="button" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Jos%C3%A9+Vicente+de+Azevedo+442%2C+Ch%C3%A1cara+Inglesa%2C+S%C3%A3o+Paulo">Ver mapa</a>
-          <button class="button music" type="button">Tocar música</button>
+          <a class="button play" href="jogo.html">Jogar</a>
         </div>
       </section>
     </main>
 
-    <script>
-      // Melodia original, gerada no navegador (sem arquivo de áudio).
-      const button = document.querySelector('.music');
-      const melody = [62, 0, 69, 66, 0, 64, 62, 0, 59, 0, 62, 64, 66, 0, 0, 0,
-                      67, 0, 66, 62, 0, 59, 57, 0, 64, 0, 66, 64, 62, 0, 0, 0];
-      const bass = [38, 43, 47, 45, 43, 38, 45, 38];
-      let audio, timer, step = 0;
-
-      function note(midi, volume, length) {
-        const osc = audio.createOscillator();
-        const gain = audio.createGain();
-        const now = audio.currentTime;
-        osc.type = 'triangle';
-        osc.frequency.value = 440 * 2 ** ((midi - 69) / 12);
-        gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(volume, now + .02);
-        gain.gain.exponentialRampToValueAtTime(.001, now + length);
-        osc.connect(gain).connect(audio.destination);
-        osc.start(now);
-        osc.stop(now + length);
-      }
-
-      function tick() {
-        if (melody[step]) note(melody[step] + 12, .16, 1.6);
-        if (step % 4 === 0) note(bass[step / 4] + 12, .14, 2.4);
-        step = (step + 1) % melody.length;
-      }
-
-      button.addEventListener('click', () => {
-        if (timer) {
-          clearInterval(timer);
-          timer = null;
-          button.textContent = 'Tocar música';
-          return;
-        }
-        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-        audio.resume();
-        tick();
-        timer = setInterval(tick, 300);
-        button.textContent = 'Pausar música';
-      });
-    </script>
   </body>
 </html>
