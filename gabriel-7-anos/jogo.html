@@ -7,36 +7,49 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap">
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1b3d; color: #fff3dc; font-family: 'Pixelify Sans', monospace; user-select: none; -webkit-user-select: none; touch-action: none; }
-  #stage { position: relative; display: flex; justify-content: center; }
-  canvas { display: block; image-rendering: pixelated; }
-  #screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; text-align: center; background: #2a1b3dcc; }
-  #screen[hidden] { display: none; }
-  h1 { margin: 0; font-size: clamp(1.9rem, 8vw, 3.4rem); line-height: 1; color: #ffd45e; }
-  p { margin: 0; max-width: 32ch; font-size: 1.1rem; line-height: 1.35; }
-  #go { padding: 12px 30px; font: 700 1.3rem 'Pixelify Sans', monospace; color: #2a1b3d; background: #ffd45e; border: 0; box-shadow: 0 5px 0 #c97b35; cursor: pointer; }
-  #go:active { transform: translateY(3px); box-shadow: 0 2px 0 #c97b35; }
-  a { color: #ffb3a1; font-size: 1.05rem; }
-  #pads { display: none; position: fixed; left: 0; right: 0; bottom: 0; justify-content: space-between; padding: 0 18px max(22px, env(safe-area-inset-bottom)); pointer-events: none; }
-  #pads > div { display: flex; height: 84px; pointer-events: auto; touch-action: none; background: #fff3dc26; border: 3px solid #fff3dc80; border-radius: 14px; }
-  #pads span { width: 74px; display: grid; place-items: center; font-size: 1.8rem; }
-  #jump span { width: 110px; font-size: 1.3rem; }
-  @media (pointer: coarse) { #pads { display: flex; } }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1b3d; color: #fff3dc; font-family: 'Pixelify Sans', monospace; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+  /* O tamanho vem do jogo.js. Com o celular em pé, tudo gira 90 graus. */
+  #app { position: absolute; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; }
+  canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+  #panel { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 12px 24px; text-align: center; background: #2a1b3dd9; }
+  #panel[hidden] { display: none; }
+  h1 { margin: 0; font-size: 2.4rem; line-height: 1; color: #ffd45e; }
+  p { margin: 0; max-width: 44ch; font-size: 1.1rem; line-height: 1.35; }
+  #menu { display: flex; flex-direction: column; gap: 9px; width: 250px; }
+  #panel button, #panel a { padding: 8px 20px; font: 700 1.15rem 'Pixelify Sans', monospace; text-decoration: none; color: #fff3dc; background: #6e3a72; border: 0; box-shadow: 0 4px 0 #472650; cursor: pointer; }
+  #panel #go, #panel #resume { color: #2a1b3d; background: #ffd45e; box-shadow: 0 4px 0 #c97b35; }
+  #panel button:active, #panel a:active { transform: translateY(3px); box-shadow: none; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #ff5f8f; outline-offset: 2px; }
+  #pause { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); padding: 6px 14px; font: 1rem 'Pixelify Sans', monospace; color: #fff3dc; background: #2a1b3db0; border: 2px solid #fff3dcb0; border-radius: 8px; }
+  #app [hidden] { display: none; }
+  .pad { display: none; position: absolute; bottom: 20px; touch-action: none; }
+  #dpad { left: 28px; width: 138px; height: 138px; }
+  #dpad i { position: absolute; width: 46px; height: 46px; display: grid; place-items: center; font-style: normal; font-size: 1.1rem; background: #2a1b3d99; border: 2px solid #fff3dcb0; border-radius: 8px; }
+  #dpad .on { background: #ffd45ecc; color: #2a1b3d; }
+  #dpad [data-d=up] { left: 46px; top: 0; } #dpad [data-d=down] { left: 46px; bottom: 0; }
+  #dpad [data-d=left] { left: 0; top: 46px; } #dpad [data-d=right] { right: 0; top: 46px; }
+  #blow { right: 32px; bottom: 36px; width: 98px; height: 98px; place-items: center; font-size: 1.2rem; background: #ff5f8fb8; border: 3px solid #fff3dc; border-radius: 50%; }
+  #blow.on { background: #ffd45e; color: #2a1b3d; }
+  @media (pointer: coarse) { #dpad { display: block; } #blow { display: grid; } }
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="app">
   <canvas id="game"></canvas>
-  <div id="screen">
+  <div id="dpad" class="pad"><i data-d="up">▲</i><i data-d="left">◀</i><i data-d="right">▶</i><i data-d="down">▼</i></div>
+  <div id="blow" class="pad">Soprar</div>
+  <button id="pause" type="button" hidden>Menu</button>
+  <div id="panel">
     <h1 id="title">Gabriel e as 7 Velas</h1>
-    <p id="text">O bolo está pronto, mas as velas sumiram! Encontre as 7 e leve até o bolo. Pule duas vezes para ir mais alto.</p>
-    <button id="go" type="button">Jogar</button>
-    <a href="convite.html">Voltar ao convite</a>
+    <p id="text">O bolo está pronto, mas as velas sumiram pelo jardim! Encontre as 7 e volte ao bolo. Sopre a língua de sogra para espantar os brócolis rabugentos.</p>
+    <nav id="menu">
+      <button id="resume" type="button" hidden>Continuar</button>
+      <button id="go" type="button">Novo jogo</button>
+      <button id="credits" type="button">Créditos</button>
+      <a href="convite.html">Voltar ao convite</a>
+    </nav>
+    <button id="back" type="button" hidden>Voltar</button>
   </div>
-</div>
-<div id="pads">
-  <div id="move"><span>◀</span><span>▶</span></div>
-  <div id="jump"><span>Pular</span></div>
 </div>
 <script src="jogo.js"></script>
 </body>
